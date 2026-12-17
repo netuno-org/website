@@ -26,7 +26,7 @@ yarn-error.log*
 package-lock.json
 yarn.lock
 pnpm-lock.yaml
-bun.lockb
+bun.lock
 
 *~*
 *#*
@@ -35,15 +35,3 @@ src/config/config.json
 
 /build/
 /dist/
-
-/public/cluar
-
-/public/cluarData.js
-
-/public/sitemap.xml
-
-/public/images/banner/
-/public/images/content/
-/public/images/functionality/
-/public/images/listing/
-/public/images/listing_item/

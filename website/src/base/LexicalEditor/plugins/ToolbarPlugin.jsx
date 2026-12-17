@@ -16,7 +16,7 @@ import {
   PlusOutlined,
   RedoOutlined,
   UndoOutlined
-} from '@ant-design/icons';
+} from "@ant-design/icons";
 import {
   $createParagraphNode,
   $getSelection,
@@ -31,11 +31,13 @@ import {
   SELECTION_CHANGE_COMMAND,
   UNDO_COMMAND
 } from "lexical";
-import { mergeRegister } from '@lexical/utils';
+import { mergeRegister } from "@lexical/utils";
 import { $createHeadingNode, $createQuoteNode } from "@lexical/rich-text";
 import { $setBlocksType, $getSelectionStyleValueForProperty, $patchStyleText, $isAtNodeEnd } from "@lexical/selection";
 import { $isLinkNode, TOGGLE_LINK_COMMAND, $createLinkNode } from "@lexical/link";
 import { $createListNode, INSERT_CHECK_LIST_COMMAND } from "@lexical/list";
+
+import Cluar from "../../../common/Cluar";
 
 import FloatingEditor from "../components/FloatingEditor";
 import FloatingLinkEditor from "../components/FloatingLinkEditor";
@@ -58,8 +60,10 @@ export default function ToolbarPlugin({ onToggleHtmlMode, isHtmlMode }) {
   const [fontFamilyDropdownVisible, setFontFamilyDropdownVisible] = useState(false);
   const [currentFontFamily, setCurrentFontFamily] = useState(FONT_FAMILY_OPTIONS[0][0]);
   const [currentFontSize, setCurrentFontSize] = useState("16");
-  const [currentFontColor, setCurrentFontColor] = useState('#000000');
-  const [currentBgColor, setCurrentBgColor] = useState('#ffffff');
+
+  const isDarkMode = document.documentElement.getAttribute("data-theme") === "dark";
+  const [currentFontColor, setCurrentFontColor] = useState(isDarkMode ? "#ffffff" : "#000000");
+  const [currentBgColor, setCurrentBgColor] = useState("");
   const [isLink, setIsLink] = useState(false);
   const [currentTextAlign, setCurrentTextAlign] = useState("left");
 
@@ -84,7 +88,6 @@ export default function ToolbarPlugin({ onToggleHtmlMode, isHtmlMode }) {
 
   const updateToolbar = useCallback(() => {
     const selection = $getSelection();
-    console.log("selection: ", selection);
 
     if (!$isRangeSelection(selection)) {
       setIsSelected(false);
@@ -101,26 +104,27 @@ export default function ToolbarPlugin({ onToggleHtmlMode, isHtmlMode }) {
     const getStyleValue = (property, fallback = "") => $getSelectionStyleValueForProperty(selection, property, fallback);
 
     // Font Family
-    const fontFamily = getStyleValue('font-family');
+    const fontFamily = getStyleValue("font-family");
     if (fontFamily) setCurrentFontFamily(fontFamily);
 
     // Font Size (sem 'px')
-    const fontSize = getStyleValue('font-size');
-    setCurrentFontSize(fontSize ? fontSize.replace('px', '') : "16");
+    const fontSize = getStyleValue("font-size");
+    setCurrentFontSize(fontSize ? fontSize.replace("px", "") : "16");
 
     // Font Color
-    const fontColor = getStyleValue('color');
-    setCurrentFontColor(fontColor || "#000000");
-
+    const fontColor = getStyleValue("color");
+    if (fontColor) {
+      setCurrentFontColor(fontColor);
+    }
     // Background Color
-    const bgColor = getStyleValue('background-color');
+    const bgColor = getStyleValue("background-color");
     if (bgColor) setCurrentBgColor(bgColor);
 
     const anchorNode = selection.anchor.getNode();
     const element = anchorNode.getParent();
 
     if (element) {
-      const textAlign = element.getStyle('text-align');
+      const textAlign = element.getStyle("text-align");
       if (textAlign) {
         setCurrentTextAlign(textAlign);
       } else {
@@ -128,34 +132,32 @@ export default function ToolbarPlugin({ onToggleHtmlMode, isHtmlMode }) {
       }
 
       const elementType = element.getType();
-      console.log("element", element);
-      console.log("elementType", elementType);
       switch (elementType) {
-        case 'heading': {
+        case "heading": {
           const tag = element.getTag();
-          if (['h1', 'h2', 'h3'].includes(tag)) {
+          if (["h1", "h2", "h3"].includes(tag)) {
             setSelectedFormat(tag.toUpperCase());
           }
           break;
         }
-        case 'paragraph':
-          setSelectedFormat('Normal');
+        case "paragraph":
+          setSelectedFormat("Normal");
           break;
-        case 'list':
-        case 'listitem': {
+        case "list":
+        case "listitem": {
           const parentList = element.getParent();
-          if (parentList?.getType() === 'list') {
+          if (parentList?.getType() === "list") {
             const listType = parentList.getListType();
-            if (listType === 'bullet') setSelectedFormat('Bullet List');
-            else if (listType === 'number') setSelectedFormat('Numbered List');
+            if (listType === "bullet") setSelectedFormat("Bullet List");
+            else if (listType === "number") setSelectedFormat("Numbered List");
           }
           break;
         }
-        case 'quote':
-          setSelectedFormat('quote');
+        case "quote":
+          setSelectedFormat("quote");
           break;
         default:
-          setSelectedFormat('Normal');
+          setSelectedFormat("Normal");
       }
     }
 
@@ -229,14 +231,14 @@ export default function ToolbarPlugin({ onToggleHtmlMode, isHtmlMode }) {
   }, [editor, updateToolbar]);
 
   const formatLabels = {
-    'paragraph': 'Normal',
-    'h1': 'Heading 1',
-    'h2': 'Heading 2',
-    'h3': 'Heading 3',
-    'bullet': 'Bullet List',
-    'number': 'Number List',
-    'check': 'Check List',
-    'quote': 'Quote'
+    "paragraph": "Normal",
+    "h1": "Heading 1",
+    "h2": "Heading 2",
+    "h3": "Heading 3",
+    "bullet": "Bullet List",
+    "number": "Number List",
+    "check": "Check List",
+    "quote": "Quote"
   };
 
   const getFormatLabel = useCallback((key) => {
@@ -252,11 +254,10 @@ export default function ToolbarPlugin({ onToggleHtmlMode, isHtmlMode }) {
       }
     });
     setStylesDropdownVisible(false);
-    setSelectedFormat('paragraph');
+    setSelectedFormat("paragraph");
   }, [editor]);
 
   const formatHeading = useCallback((tag) => {
-    //console.log("formatHeading", tag);
 
     editor.update(() => {
       const selection = $getSelection();
@@ -269,7 +270,6 @@ export default function ToolbarPlugin({ onToggleHtmlMode, isHtmlMode }) {
   }, [editor]);
 
   const formatList = useCallback((type) => {
-    //console.log("formatList", type);
 
     editor.update(() => {
       const selection = $getSelection();
@@ -284,7 +284,6 @@ export default function ToolbarPlugin({ onToggleHtmlMode, isHtmlMode }) {
   }, [editor]);
 
   const applyFontFamily = useCallback((fontFamily) => {
-    //console.log("applyFontFamily", fontFamily);
 
     editor.update(() => {
       const selection = $getSelection();
@@ -303,14 +302,11 @@ export default function ToolbarPlugin({ onToggleHtmlMode, isHtmlMode }) {
   }, [editor]);
 
   const applyFontSize = useCallback((fontSize) => {
-    console.log("applyFontSize", fontSize);
     editor.update(() => {
       const selection = $getSelection();
       if ($isRangeSelection(selection)) {
-        const fontSizeWithUnit = fontSize.toString().includes('px') ? fontSize : `${fontSize}px`;
+        const fontSizeWithUnit = fontSize.toString().includes("px") ? fontSize : `${fontSize}px`;
         $patchStyleText(selection, { "font-size": fontSizeWithUnit });
-
-        //console.log('Applied font size:', fontSizeWithUnit);
       }
     });
     setCurrentFontSize(fontSize);
@@ -409,25 +405,20 @@ export default function ToolbarPlugin({ onToggleHtmlMode, isHtmlMode }) {
   }, [applyFontSize]);
 
 
-  const handleInsertMenuClick = ({ key }) => {
-    switch (key) {
-      case '1':
-        setIsImageModalOpen(true);
-        break;
-      case '2':
-        setIsColumnsModalOpen(true);
-        break;
-      default:
-        break;
-    }
-  };
-
-  const insertMenu = (
-    <Menu onClick={handleInsertMenuClick}>
-      <Menu.Item key="1" icon={<FileImageOutlined />}>Imagem</Menu.Item>
-      <Menu.Item key="2" icon={<AppstoreOutlined />}>Colunas</Menu.Item>
-    </Menu>
-  );
+  const insertMenuItems = [
+    {
+      key: "1",
+      icon: <FileImageOutlined />,
+      label: "Imagem",
+      onClick: () => setIsImageModalOpen(true),
+    },
+    {
+      key: "2",
+      icon: <AppstoreOutlined />,
+      label: "Colunas",
+      onClick: () => setIsColumnsModalOpen(true),
+    },
+  ];
 
   return (
     <div className="toolbar" ref={toolbarRef}>
@@ -436,22 +427,22 @@ export default function ToolbarPlugin({ onToggleHtmlMode, isHtmlMode }) {
         onClick={() => {
           editor.dispatchCommand(UNDO_COMMAND, undefined);
         }}
-        title="Desfazer"
+        title={Cluar.plainTranslation("toolbar-undo")}
         type="button"
         className="toolbar-item"
       >
-        <UndoOutlined style={{ transform: 'rotate(90deg)', fontSize: 15 }} />
+        <UndoOutlined style={{ transform: "rotate(90deg)", fontSize: 15 }} />
       </button>
       <button
         disabled={!canRedo}
         onClick={() => {
           editor.dispatchCommand(REDO_COMMAND, undefined);
         }}
-        title="Refazer"
+        title={Cluar.plainTranslation("toolbar-redo")}
         type="button"
         className="toolbar-item"
       >
-        <RedoOutlined style={{ transform: 'rotate(-90deg)', fontSize: 15 }} />
+        <RedoOutlined style={{ transform: "rotate(-90deg)", fontSize: 15 }} />
       </button>
       <div className="divider" />
 
@@ -459,81 +450,81 @@ export default function ToolbarPlugin({ onToggleHtmlMode, isHtmlMode }) {
         <Dropdown
           open={stylesDropdownVisible}
           onOpenChange={setStylesDropdownVisible}
-          trigger={['click']}
+          trigger={["click"]}
           menu={{
             items: [
               {
-                key: 'paragraph',
+                key: "paragraph",
                 label: (
                   <div className="icon-text-container">
                     <i className="icon paragraph"></i>
-                    <span className="text">{formatLabels['paragraph']}</span>
+                    <span className="text">{formatLabels["paragraph"]}</span>
                   </div>
                 ),
                 onClick: () => formatParagraph()
               },
               {
-                key: 'h1',
+                key: "h1",
                 label: (
                   <div className="icon-text-container">
                     <i className="icon h1"></i>
-                    <span className="text">{formatLabels['h1']}</span>
+                    <span className="text">{formatLabels["h1"]}</span>
                   </div>
                 ),
                 onClick: () => formatHeading("h1")
               },
               {
-                key: 'h2',
+                key: "h2",
                 label: (
                   <div className="icon-text-container">
                     <i className="icon h2"></i>
-                    <span className="text">{formatLabels['h2']}</span>
+                    <span className="text">{formatLabels["h2"]}</span>
                   </div>
                 ),
                 onClick: () => formatHeading("h2")
               },
               {
-                key: 'h3',
+                key: "h3",
                 label: (
                   <div className="icon-text-container">
                     <i className="icon h3"></i>
-                    <span className="text">{formatLabels['h3']}</span>
+                    <span className="text">{formatLabels["h3"]}</span>
                   </div>
                 ),
                 onClick: () => formatHeading("h3")
               },
               {
-                key: 'bullet',
+                key: "bullet",
                 label: (
                   <div className="icon-text-container">
                     <i className="icon bullet-list"></i>
-                    <span className="text">{formatLabels['bullet']}</span>
+                    <span className="text">{formatLabels["bullet"]}</span>
                   </div>
                 ),
                 onClick: () => formatList("bullet")
               },
               {
-                key: 'number',
+                key: "number",
                 label: (
                   <div className="icon-text-container">
                     <i className="icon bullet-list"></i>
-                    <span className="text">{formatLabels['number']}</span>
+                    <span className="text">{formatLabels["number"]}</span>
                   </div>
                 ),
                 onClick: () => formatList("number")
               },
               {
-                key: 'check',
+                key: "check",
                 label: (
                   <div className="icon-text-container">
                     <i className="icon bullet-list"></i>
-                    <span className="text">{formatLabels['check']}</span>
+                    <span className="text">{formatLabels["check"]}</span>
                   </div>
                 ),
                 onClick: () => editor.dispatchCommand(INSERT_CHECK_LIST_COMMAND, undefined)
               },
               {
-                key: 'quote',
+                key: "quote",
                 label: (
                   <div className="icon-text-container">
                     <i className="icon bullet-list"></i>
@@ -547,7 +538,7 @@ export default function ToolbarPlugin({ onToggleHtmlMode, isHtmlMode }) {
         >
           <button
             className="toolbar-item dropdown-button"
-            title="Estilos"
+            title={Cluar.plainTranslation("toolbar-styles")}
             type="button"
           >
             <span>{getFormatLabel(selectedFormat)}</span>
@@ -561,7 +552,7 @@ export default function ToolbarPlugin({ onToggleHtmlMode, isHtmlMode }) {
         <Dropdown
           open={fontFamilyDropdownVisible}
           onOpenChange={setFontFamilyDropdownVisible}
-          trigger={['click']}
+          trigger={["click"]}
           menu={{
             items: FONT_FAMILY_OPTIONS.map(([font, label]) => ({
               key: font,
@@ -576,7 +567,7 @@ export default function ToolbarPlugin({ onToggleHtmlMode, isHtmlMode }) {
         >
           <button
             className="toolbar-item dropdown-button"
-            title="Fonte"
+            title={Cluar.plainTranslation("toolbar-font")}
             type="button"
           >
             <span style={{ fontFamily: currentFontFamily }}>{FONT_FAMILY_OPTIONS.find((i) => i[0] === currentFontFamily) ? FONT_FAMILY_OPTIONS.find((i) => i[0] === currentFontFamily)[1] : currentFontFamily}</span>
@@ -586,13 +577,13 @@ export default function ToolbarPlugin({ onToggleHtmlMode, isHtmlMode }) {
 
       <div className="divider" />
 
-      <div className="font-size-container" style={{ display: 'flex', alignItems: 'center' }}>
+      <div className="font-size-container" style={{ display: "flex", alignItems: "center" }}>
         <button
           className="toolbar-item"
-          title="Diminuir tamanho da fonte"
+          title={Cluar.plainTranslation("toolbar-font-size-decrease")}
           type="button"
           onClick={decreaseFontSize}
-          style={{ padding: '0 8px' }}
+          style={{ padding: "0 8px" }}
         >
           -
         </button>
@@ -605,17 +596,17 @@ export default function ToolbarPlugin({ onToggleHtmlMode, isHtmlMode }) {
         />
         <button
           className="toolbar-item"
-          title="Aumentar tamanho da fonte"
+          title={Cluar.plainTranslation("toolbar-font-size-increase")}
           type="button"
           onClick={increaseFontSize}
-          style={{ padding: '0 8px' }}
+          style={{ padding: "0 8px" }}
         >
           +
         </button>
       </div>
       <div className="divider" />
-      <div className="font-color-container" style={{ display: 'flex', alignItems: 'center' }}>
-        <FontColorsOutlined style={{ width: 18, height: 18, marginRight: 4, verticalAlign: 'middle' }} />
+      <div className="font-color-container" style={{ display: "flex", alignItems: "center" }}>
+        <FontColorsOutlined style={{ width: 18, height: 18, marginRight: 4, verticalAlign: "middle" }} />
         <ColorPicker
           value={currentFontColor}
           onChange={applyFontColor}
@@ -633,15 +624,15 @@ export default function ToolbarPlugin({ onToggleHtmlMode, isHtmlMode }) {
           }}
           presets={[
             {
-              label: 'Presets',
-              colors: ['#000000', '#ff4d4f', '#52c41a', '#1677ff', '#faad14', '#eb2f96']
+              label: "Presets",
+              colors: ["#000000", "#ff4d4f", "#52c41a", "#1677ff", "#faad14", "#eb2f96"]
             }
           ]}
         />
       </div>
 
-      <div className="bg-color-container" style={{ display: 'flex', alignItems: 'center', marginLeft: '8px' }}>
-        <BgColorsOutlined style={{ width: 18, height: 18, marginRight: 4, verticalAlign: 'middle' }} />
+      <div className="bg-color-container" style={{ display: "flex", alignItems: "center", marginLeft: "8px" }}>
+        <BgColorsOutlined style={{ width: 18, height: 18, marginRight: 4, verticalAlign: "middle" }} />
         <ColorPicker
           value={currentBgColor}
           onChange={applyBgColor}
@@ -659,8 +650,8 @@ export default function ToolbarPlugin({ onToggleHtmlMode, isHtmlMode }) {
           }}
           presets={[
             {
-              label: 'Presets',
-              colors: ['#fffff', '#000000', '#ff4d4f', '#52c41a', '#1677ff', '#faad14', '#eb2f96']
+              label: "Presets",
+              colors: ["#fffff", "#000000", "#ff4d4f", "#52c41a", "#1677ff", "#faad14", "#eb2f96"]
             }
           ]}
         />
@@ -669,27 +660,27 @@ export default function ToolbarPlugin({ onToggleHtmlMode, isHtmlMode }) {
 
       <div className="divider" />
       <button
-        onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'bold')}
+        onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "bold")}
         className={`toolbar-item ${isBold ? "active" : ""}`}
-        title="Negrito"
+        title={Cluar.plainTranslation("toolbar-bold")}
         type="button"
       >
         <i>B</i>
       </button>
       <button
-        onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'italic')}
+        onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, "italic")}
         className={`toolbar-item ${isItalic ? "active" : ""}`}
-        title="Itálico"
+        title={Cluar.plainTranslation("toolbar-italic")}
         type="button"
       >
         <i>I</i>
       </button>
       <button
         onClick={() => {
-          editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'underline');
+          editor.dispatchCommand(FORMAT_TEXT_COMMAND, "underline");
         }}
         className={`toolbar-item ${isUnderline ? "active" : ""}`}
-        title="Sublinhado"
+        title={Cluar.plainTranslation("toolbar-underline")}
         type="button"
       >
         <i>U</i>
@@ -697,13 +688,13 @@ export default function ToolbarPlugin({ onToggleHtmlMode, isHtmlMode }) {
 
       <button
         onClick={() => insertLink()}
-        title="Inserir Link"
+        title={Cluar.plainTranslation("toolbar-link")}
         type="button"
-        className={isLink ? 'btn-active' : 'btn-inactive'}
+        className={isLink ? "btn-active" : "btn-inactive"}
         style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
           padding: 6,
           width: 32,
           height: 32,
@@ -716,25 +707,25 @@ export default function ToolbarPlugin({ onToggleHtmlMode, isHtmlMode }) {
       {isSelected &&
         createPortal(<FloatingEditor editor={editor} />, document.body)}
       <div className="divider" />
-      <Dropdown overlay={insertMenu} trigger={['click']}>
+      <Dropdown menu={{ items: insertMenuItems }} trigger={["click"]}>
         <button type="link" style={{
           padding: 0,
-          display: 'flex',
-          alignItems: 'center',
-          gap: '6px'
+          display: "flex",
+          alignItems: "center",
+          gap: "6px"
         }}>
           <PlusOutlined /> Inserir <DownOutlined />
         </button>
       </Dropdown>
       <div className="divider" />
 
-      <div className="alignment-buttons-container" style={{ display: 'flex', alignItems: 'center', gap: '4px', flexWrap: 'nowrap' }}>
+      <div className="alignment-buttons-container" style={{ display: "flex", alignItems: "center", gap: "4px", flexWrap: "nowrap" }}>
         <button
           onClick={() => {
-            editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, 'left');
+            editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "left");
           }}
           className="toolbar-item spaced"
-          aria-label="Left Align"
+          aria-label={Cluar.plainTranslation("toolbar-align-left")}
           type="button"
         >
           <AlignLeftOutlined />
@@ -742,10 +733,10 @@ export default function ToolbarPlugin({ onToggleHtmlMode, isHtmlMode }) {
 
         <button
           onClick={() => {
-            editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, 'center');
+            editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "center");
           }}
           className="toolbar-item spaced"
-          aria-label="Center Align"
+          aria-label={Cluar.plainTranslation("toolbar-align-center")}
           type="button"
         >
           <AlignCenterOutlined />
@@ -753,10 +744,10 @@ export default function ToolbarPlugin({ onToggleHtmlMode, isHtmlMode }) {
 
         <button
           onClick={() => {
-            editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, 'right');
+            editor.dispatchCommand(FORMAT_ELEMENT_COMMAND, "right");
           }}
           className="toolbar-item spaced"
-          aria-label="Right Align"
+          aria-label={Cluar.plainTranslation("toolbar-align-right")}
           type="button"
         >
           <AlignRightOutlined />
@@ -766,16 +757,16 @@ export default function ToolbarPlugin({ onToggleHtmlMode, isHtmlMode }) {
       <button
         onClick={onToggleHtmlMode}
         className={`toolbar-item ${isHtmlMode ? "active" : ""}`}
-        title="Modo HTML"
+        title={Cluar.plainTranslation("toolbar-html-mode")}
         type="button"
         style={{
-          minWidth: '50px',
-          padding: '6px 8px',
-          fontSize: '12px',
-          fontWeight: '600',
-          whiteSpace: 'nowrap',
-          overflow: 'hidden',
-          textOverflow: 'ellipsis'
+          minWidth: "50px",
+          padding: "6px 8px",
+          fontSize: "12px",
+          fontWeight: "600",
+          whiteSpace: "nowrap",
+          overflow: "hidden",
+          textOverflow: "ellipsis"
         }}
       >
         HTML

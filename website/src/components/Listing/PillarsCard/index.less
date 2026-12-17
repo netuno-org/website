@@ -1,0 +1,43 @@
+@import "../../../styles/global.less";
+@import "../../../styles/variables.less";
+
+.pillars-card {
+    &__section {
+        margin: 0 auto;
+        max-width: 1200px;
+
+        &--wide {
+          padding-top: 5rem;
+          padding-bottom: 5rem;
+        }
+
+        @media (max-width: 1200px) {
+          padding: 3rem 3rem;
+        }
+
+        @media (max-width: 1024px) {
+          padding: 0 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+          padding: 0 0.3rem;
+        }
+    }
+
+    &__eyebrow {
+        font-family: @font-mono;
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        color: @color-cyan;
+    }
+
+    &__section-title {
+        margin-top: 1rem;
+        max-width: 42rem;
+        font-family: @font-display;
+        font-weight: 300;
+        font-size: 2rem;
+        color: oklch(0.97 0.01 240);
+    }
+}

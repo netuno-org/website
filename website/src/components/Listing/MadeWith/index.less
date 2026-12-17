@@ -1,0 +1,26 @@
+@import "../../../styles/global.less";
+@import "../../../styles/variables.less";
+
+.made-with {
+    &__section {
+        margin: 0 auto;
+        max-width: 1200px;
+
+        &--tight {
+          padding-top: 3rem;
+          padding-bottom: 5rem;
+        }
+
+        @media (max-width:  1200px) {
+          padding: 5rem 3rem;
+        }
+
+        @media (max-width: 1024px) {
+          padding: 0 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+          padding: 0 0.3rem;
+        }
+    }
+}

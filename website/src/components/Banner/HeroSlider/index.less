@@ -1,0 +1,83 @@
+@import "../../../styles/variables.less";
+
+.hero-slider {
+  margin: 1rem auto 3rem;
+  max-width: 1200px;
+
+  @media (max-width: 1200px) {
+    padding: 0 30px;
+  }
+
+  @media (max-width: 480px) {
+    padding: 0 20px;
+  }
+
+  .keen-slider {
+    display: flex;
+    overflow: hidden;
+  }
+
+  &__caption {
+    margin-bottom: 1rem;
+    text-align: center;
+    font-family: @font-mono;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    color: @color-muted-foreground;
+  }
+
+  &__track {
+    display: flex;
+    overflow: hidden;
+  }
+
+  &__windows {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+
+    @media screen and (min-width: 767px) and (max-width: 1200px) {
+      padding: 0 20px;
+    }
+
+    @media (max-width: 860px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @media (max-width: 670px) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    // cada card vira um "container" para o hero-panel responder à largura dele
+    > * {
+      min-width: 0;
+      container-type: inline-size;
+      container-name: hero-card;
+    }
+  }
+
+  &__dots {
+    margin-top: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  &__dot {
+    height: 6px;
+    width: 24px;
+    padding: 0;
+    border-radius: 999px;
+    border: none;
+    cursor: pointer;
+    background: ~"oklch(0.82 0.14 205)";
+    opacity: 0.85;
+    transition: width 0.3s, opacity 0.3s;
+
+    &--active {
+      width: 10px;
+      opacity: 0.25;
+    }
+  }
+}

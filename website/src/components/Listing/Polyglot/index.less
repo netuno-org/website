@@ -1,0 +1,26 @@
+@import "../../../styles/global.less";
+@import "../../../styles/variables.less";
+
+.polyglot {
+    &__section {
+        margin: 0 auto;
+        max-width: 1200px;
+
+        @media (max-width:  1200px) {
+          padding: 5rem 3rem;
+        }
+
+        @media (max-width: 1024px) {
+          padding: 0 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+          padding: 0 0.3rem;
+        }
+
+        &--tight {
+            padding-top: 5rem;
+            padding-bottom: 2rem;
+        }
+    }
+}

@@ -1,0 +1,36 @@
+@import "../../../styles/global.less";
+@import "../../../styles/variables.less";
+
+.tool-card {
+    &__section {
+        margin: 0 auto;
+        max-width: 1200px;
+
+        &--wide {
+            padding-bottom: 5rem;
+        }
+
+        @media (max-width:  1200px) {
+          padding: 5rem 3rem;
+        }
+
+        @media (max-width: 1024px) {
+          padding: 0 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+          padding: 0 0.3rem;
+        }
+    }
+}
+
+.ecosystem__tools {
+    margin-top: 1.5rem;
+    display: grid;
+    gap: 1.25rem;
+    grid-template-columns: 1fr;
+
+    @media (min-width: @screen-md) {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

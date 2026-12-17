@@ -5,7 +5,9 @@ node_modules/
 .idea/
 .metadata/
 .vscode
+
 package-lock.json
+bun.lock
 
 /trash/*
 
@@ -17,5 +19,16 @@ package-lock.json
 config/_development.json
 config/_production.json
 
-#public/scripts/main.*
 
+public/scripts/main.*
+
+
+jsconfig.json
+
+server/auth-token.json
+
+/CachedProfilesData/
+/User/
+/coder.json
+/extensions/
+/machineid

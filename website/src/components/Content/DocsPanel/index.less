@@ -1,0 +1,153 @@
+@import "../../../styles/global.less";
+@import "../../../styles/variables.less";
+
+.doc {
+    &__section {
+        margin: 0 auto;
+        max-width: 1200px;
+
+        &--bottom-only {
+            padding-top: 0;
+            padding-bottom: 5rem;
+        }
+
+        @media (max-width:  1200px) {
+          padding: 5rem 3rem;
+        }
+
+         @media (max-width: 1024px) {
+          padding: 0 1.5rem;
+         }
+
+         @media (max-width: 768px) {
+          padding: 0 0.3rem;
+         }
+    }
+}
+
+.docs-panel {
+  .surface-panel();
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+  overflow: hidden;
+  border-radius: @radius-3xl;
+  padding: 1.75rem;
+
+  @media (min-width: @screen-md) {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 2.5rem;
+  }
+
+  &__title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: oklch(0.97 0.01 240);
+  }
+
+  &__text {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+    color: @color-muted-foreground;
+  }
+
+  &__image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1280 / 800;
+    object-fit: cover;
+    border-radius: @radius-xl;
+    border: 1px solid color-mix(in oklab, @color-border 70%, transparent);
+    box-shadow: @shadow-panel;
+  }
+
+  &__button {
+    margin-top: 1.75rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  &__button-2 {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 999px;
+    padding: 1.3rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    background: oklch(0.72 0.15 226);
+    border-color: oklch(0.72 0.15 226);
+    cursor: pointer;
+
+    &:hover {
+      background: oklch(0.78 0.15 226) !important; // mais claro
+      border-color: transparent !important;
+    }
+
+    span {
+      letter-spacing: 0.3px;
+      color: oklch(0.15 0.05 268) !important;
+    }
+
+  }
+
+  &__icon{
+    color: oklch(0.15 0.05 268) !important;
+    font-size: 1.25rem;
+  }
+
+  &__icon-2{
+    color: oklch(0.97 0.01 240) !important;
+    font-size: 1.25rem;
+  }
+
+  &__button-3 {
+    border-radius: 999px;
+    padding: 1.3rem 1.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    background: color-mix(in oklab, oklch(0.210 .045 265) 60%, transparent);
+    border: none;
+    border: 1px solid oklch(0.32 0.05 262 / 60%);
+    color: oklch(0.97 0.01 240);
+
+    &:hover {
+      background: color-mix(in oklab, oklch(0.210 .045 265) 60%, transparent) !important;
+      border-color: transparent !important;
+      transform: scale(1.01);
+      text-shadow: 0 0 10px rgba(0, 0, 0, 0.25);
+      border: 1.5px solid color-mix(in oklab, @color-cyan 90%, transparent) !important;
+    }
+
+    span {
+      color: oklch(0.97 0.01 240);
+      font-family: "Jost", ui-sans-serif, system-ui, sans-serif;
+    }
+  }
+
+  &__item {
+    border-radius: 999px;
+    padding: 0.875rem 1.75rem;
+    font-size: 0.875rem;
+    transition: transform 0.2s, border-color 0.2s;
+
+
+    @media only screen and (max-width: 768px) {
+      padding: 10px 50px;
+      margin: 20px 0;
+    }
+
+    @media only screen and (max-width: 457px) {
+      padding: 10px 20px;
+      margin: 20px 0;
+    }
+
+    h4,
+    p {
+      display: none;
+    }
+  }
+}
+

@@ -1,0 +1,586 @@
+@text: #c9d4ea;
+@muted: #7f8fb0;
+@cyan: #22d3ee;
+@field: #1a243d;
+@border: #243352;
+@mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+.hero-panel {
+  width: 100%;
+  font-family: @mono;
+  font-size: 13px;
+  line-height: 1.6;
+  color: @text;
+
+  &--code {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 10px;
+    text-align: left;
+    font-size: 0.697rem !important;
+    line-height: 1.6;
+    white-space: pre;
+    margin-top: 5px;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  &--code-client {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 10px;
+    text-align: left;
+    font-size: 0.775rem !important;
+    line-height: 1.6;
+    white-space: pre;
+    margin-top: 5px;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  &__muted {
+    color: @muted;
+  }
+
+  // chave estrangeira destacada (diagrama e formulários)
+  .is-fk {
+    color: @cyan;
+  }
+
+  // ---------- OpenAPI ----------
+  &--api {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 15px;
+    margin-top: 5px;
+  }
+
+  &__route {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 9px 14px;
+    border: 1px solid @border;
+    border-radius: 10px;
+    color: @muted;
+    min-width: 0;
+
+    &.is-active {
+      border-color: @cyan;
+      color: @text;
+    }
+  }
+
+  &__method {
+    width: 60px;
+    font-weight: 600;
+
+    &--get {
+      color: @cyan;
+    }
+
+    &--post {
+      color: #5eead4;
+    }
+
+    &--delete {
+      color: #fb7185;
+    }
+  }
+
+  &__path {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__chip {
+    padding: 0 8px;
+    background: @field;
+    border-radius: 6px;
+    font-size: 12px;
+  }
+
+  // ---------- service-client ----------
+  &__status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+    padding: 0 10px;
+    color: @muted;
+  }
+
+  &__progress {
+    flex: 1;
+    height: 8px;
+    background: @field;
+    border-radius: 999px;
+    overflow: hidden;
+
+    div {
+      height: 100%;
+      background: @muted;
+    }
+  }
+
+  &__badge {
+    padding: 0 10px;
+    background: fade(@cyan, 15%);
+    border-radius: 999px;
+    color: @cyan;
+  }
+
+  // ---------- diagrama ----------
+  // largura máxima = tamanho em que o diagrama foi desenhado; em cards
+  // maiores (1 coluna) ele fica centralizado em vez de esticar.
+  &--diagram {
+    position: relative;
+    height: 270px;
+    max-width: 370px;
+    margin: 0 auto;
+  }
+
+  &__lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    stroke: fade(@cyan, 50%);
+    stroke-dasharray: 4 4;
+
+    // LINHAS TRACEJADAS (SVG <path>)
+    // Cada @media redefine a propriedade `d` (caminho) conforme a
+    // largura da viewport. Mapa de breakpoints:
+    path {
+      fill: none;
+
+      // ---------- Linha superior ----------
+      &.line-top {
+        @media screen and (min-width: 1071px) and (max-width: 1111px) {
+          d: path("M10 70 H150 V124 H210");
+        }
+
+        @media screen and (min-width: 998px) and (max-width: 1071px) {
+          d: path("M40 72 H150 V117 H210");
+        }
+
+        @media screen and (min-width: 947px) and (max-width: 998px) {
+          d: path("M40 72 H150 V117 H210");
+        }
+
+        @media screen and (min-width: 907px) and (max-width: 946px) {
+          d: path("M40 45 H191 V153 H210");
+        }
+
+        @media screen and (min-width: 861px) and (max-width: 907px) {
+          d: path("M40 227 H191 V153 H210");
+        }
+
+        @media screen and (max-width: 860px) {
+          d: path("M40 76 H170 V117 H210");
+        }
+
+        @media screen and (min-width: 670px) and (max-width: 729px) {
+          d: path("M40 70 H145 V126 H210");
+        }
+      }
+
+      // ---------- Linha inferior ----------
+      &.line-bottom {
+        @media screen and (min-width: 1071px) and (max-width: 1111px) {
+          d: path("M10 209 H150 V153 H210");
+        }
+
+        @media screen and (min-width: 998px) and (max-width: 1071px) {
+          d: path("M40 209 H150 V153 H210");
+        }
+
+        @media screen and (min-width: 947px) and (max-width: 998px) {
+          d: path("M40 216 H150 V154 H210");
+        }
+
+        @media screen and (min-width: 907px) and (max-width: 946px) {
+          d: path("M40 221 H191 V153 H210");
+        }
+
+        @media screen and (min-width: 861px) and (max-width: 907px) {
+          d: path("M40 40 H191 V153  H210");
+        }
+
+        @media screen and (max-width: 860px) {
+          d: path("M40 213 H171 V153 H210");
+        }
+
+        @media screen and (min-width: 670px) and (max-width: 729px) {
+          d: path("M40 210 H145 V153 H210");
+        }
+      }
+    }
+
+    // PONTOS (SVG <circle>)
+    circle {
+      fill: @cyan;
+      stroke: none;
+
+      // ---------- Ponto inicial ----------
+      &.dot-start {
+        @media screen and (min-width: 1071px) and (max-width: 1111px) {
+          cx: 180px;
+          cy: 153px;
+        }
+
+        @media screen and (min-width: 998px) and (max-width: 1071px) {
+          cx: 180px;
+          cy: 153px;
+        }
+
+        @media screen and (min-width: 998px) and (max-width: 1037px) {
+          cx: 168px;
+          cy: 153px;
+        }
+
+        @media screen and (max-width: 998px) {
+          cx: 168px;
+          cy: 153px;
+        }
+
+        @media screen and (min-width: 907px) and (max-width: 946px) {
+          cx: 191px;
+          cy: 203px;
+        }
+
+        @media screen and (min-width: 861px) and (max-width: 907px) {
+          cx: 191px;
+          cy: 203px;
+        }
+
+        @media screen and (max-width: 860px) {
+          cx: 210px;
+          cy: 153px;
+        }
+
+        @media screen and (min-width: 670px) and (max-width: 729px) {
+          cx: 180px;
+          cy: 153px;
+        }
+
+        @media screen and (min-width: 670px) and (max-width: 679px) {
+          cx: 168px;
+          cy: 153px;
+        }
+      }
+
+      // ---------- Ponto final ----------
+      &.dot-end {
+        @media screen and (min-width: 1071px) and (max-width: 1111px) {
+          cx: 180px;
+          cy: 124px;
+        }
+
+        @media screen and (min-width: 998px) and (max-width: 1071px) {
+          cx: 180px;
+          cy: 118px;
+        }
+
+        @media screen and (min-width: 998px) and (max-width: 1037px) {
+          cx: 168px;
+          cy: 117px;
+        }
+
+        @media screen and (max-width: 998px) {
+          cx: 168px;
+          cy: 118px;
+        }
+
+        @media screen and (min-width: 907px) and (max-width: 946px) {
+          cx: 191px;
+          cy: 63px;
+        }
+
+        @media screen and (min-width: 861px) and (max-width: 907px) {
+          cx: 191px;
+          cy: 63px;
+        }
+
+        @media screen and (max-width: 860px) {
+          cx: 210px;
+          cy: 118px;
+        }
+
+        @media screen and (min-width: 680px) and (max-width: 729px) {
+          cx: 180px;
+          cy: 125px;
+        }
+
+        @media screen and (min-width: 670px) and (max-width: 679px) {
+          cx: 168px;
+          cy: 125px;
+        }
+      }
+    }
+  }
+
+  &__box {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    min-width: 130px;
+    padding: 8px 14px !important;
+    background: @field;
+    border: 1px solid @border;
+    border-radius: 8px;
+    color: @muted;
+
+    strong {
+      margin: -8px -14px 6px; // cancela o padding da caixa
+      padding: 8px 14px;
+      background: #1e2a46;
+      color: #fff;
+      border-radius: 7px 7px 0 0;
+    }
+
+    &.is-active {
+      border-color: @cyan;
+    }
+  }
+
+  // ---------- formulários: base compartilhada ----------
+  &--form,
+  &--order {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 3px clamp(10px, 5cqw, 20px); // padding acompanha a largura do card
+    min-width: 0;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  &__input {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-width: 0; // permite encolher dentro do flex
+    padding: 8px 14px;
+    background: @field;
+    border: 1px solid @border;
+    border-radius: 8px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap; // texto longo vira "…" em vez de quebrar o layout
+
+
+    &.is-active {
+      border-color: @cyan;
+    }
+  }
+
+  &__chevron {
+    flex-shrink: 0;
+    width: 12px;
+    height: 8px;
+  }
+
+  &__toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: @cyan;
+    min-width: 0;
+
+    i {
+      position: relative;
+      flex-shrink: 0; // o switch nunca deforma
+      width: 38px;
+      height: 22px;
+      background: fade(@cyan, 35%);
+      border-radius: 999px;
+
+      &::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        right: 3px;
+        width: 16px;
+        height: 16px;
+        background: @cyan;
+        border-radius: 50%;
+      }
+    }
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap; // toggle e botão quebram de linha se faltar espaço
+    gap: 8px 12px;
+  }
+
+  &__button {
+    flex-shrink: 0;
+    padding: 6px 20px;
+    background: @cyan;
+    border-radius: 999px;
+    color: #04222b;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-bottom: 6px;
+  }
+
+  // ---------- FormBuilderPanel ----------
+  &--form {
+    .hero-panel__label {
+      width: 60px;
+    }
+
+    .hero-panel__input {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  &__head {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+  }
+
+  &__action {
+    padding: 0 4.5rem;
+    margin-bottom: 12px;
+
+    @media screen and (min-width: 861px) and (max-width: 1038px) {
+      padding: 0 3.8rem;
+    }
+
+    @media screen and (min-width: 670px) and (max-width: 679px) {
+      padding: 0 3.8rem;
+    }
+  }
+
+  &__ghost {
+    padding: 4px 12px;
+    border: 1px solid @cyan;
+    border-radius: 8px;
+    color: @cyan;
+    font-size: 12px;
+  }
+
+  // ---------- GeneratedFormPanel ----------
+  // Só ajustes do card "order"; o resto vem da base compartilhada.
+  &--order {
+    .hero-panel__muted {
+      margin-top: 15px;
+      letter-spacing: 0.1em;
+    }
+
+    .hero-panel__label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+
+      color: @muted;
+
+      &--strong {
+        color: @text;
+      }
+    }
+
+    .hero-panel__input {
+      padding: 8px 14px;
+
+      &.is-active {
+        box-shadow: 0 0 0 3px fade(@cyan, 18%);
+
+        .hero-panel__chevron {
+          color: @cyan;
+        }
+      }
+    }
+
+    .hero-panel__chevron {
+      color: @muted;
+    }
+
+    .hero-panel__toggle {
+      gap: 14px;
+      color: @text;
+    }
+
+    .hero-panel__button {
+      padding: 8px 20px;
+      font-weight: 700;
+    }
+  }
+}
+
+
+// ex-@media 1155px
+@container hero-card (max-width: 360px) {
+  .hero-panel__box {
+    min-width: 100px;
+  }
+}
+
+// ex-@media 1060px
+@container hero-card (max-width: 325px) {
+  .hero-panel__lines {
+    //max-width: 140px;
+  }
+
+  .hero-panel__box.is-active {
+    left: 182px !important;
+  }
+}
+
+// ex-@media 860px (layout compacto do diagrama)
+@container hero-card (max-width: 300px) {
+  .hero-panel__lines {
+    max-width: 250px;
+  }
+
+  .hero-panel__box {
+    min-width: 100px;
+    left: 15px !important;
+  }
+
+  .hero-panel__box.is-active {
+    left: 170px !important;
+  }
+
+  // cards de OpenAPI / formulário mais enxutos
+  .hero-panel__route {
+    gap: 8px;
+    padding: 8px 10px;
+  }
+
+  .hero-panel__method {
+    width: 48px;
+  }
+
+  .hero-panel--form .hero-panel__label {
+    width: 48px;
+  }
+}
+
+// ex-@media 990px (cards muito estreitos)
+@container hero-card (max-width: 270px) {
+  .hero-panel__box.is-active {
+    left: 140px !important;
+  }
+}
